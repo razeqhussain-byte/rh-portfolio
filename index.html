@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RH Photography and Designs (Updated Color Scheme)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Inter (Body/Menu) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- New Font: Playfair Display (Title/Headings) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark gray background (gray-900) */
+            color: #d1d5db; /* Light text (gray-300) */
+        }
+
+        /* New Font Class */
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Simple lightbox styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+            padding: 20px;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 0.5rem;
+            object-fit: contain;
+        }
+
+        /* Scroll smooth behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 w-full bg-gray-900/80 backdrop-blur-md shadow-lg z-50">
+        <!-- Announcement Banner -->
+        <div class="bg-indigo-600 text-white text-center p-2 font-medium text-sm">
+            <p>✨ Now booking for 2026! Get in touch for a free consultation.</p>
+        </div>
+        <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl lg:text-3xl font-bold text-teal-400 font-playfair flex-shrink-0">RH Photography and Designs</a>
+            
+            <!-- Desktop Navigation Links -->
+            <div class="hidden lg:flex space-x-3 text-sm xl:space-x-5">
+                <a href="#home" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">HOME</a>
+                <a href="#about" class="text-gray-300 hover:text-teal-400 transition-colors duration-300">About Me</a>
+                <a href="#articles" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Articles</a>
+                <a href="#designs" class="text-gray-300 hover:text-fuchsia-400 transition-colors duration-300">Designs</a>
+                <a href="#gallery" class="text-gray-300 hover:text-orange-400 transition-colors duration-300">Photography</a>
+                <a href="#blogs" class="text-gray-300 hover:text-sky-400 transition-colors duration-300">Travel</a>
+                <a href="#poems" class="text-gray-300 hover:text-indigo-400 transition-colors duration-300">Poems</a>
+                <a href="#projects" class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Projects</a>
+                
+                <!-- Special Links -->
+                <a href="https://razeqhussainachivements.blogspot.com" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors duration-300 font-medium">Blog Link</a>
+                <a href="#contact" class="text-amber-400 hover:text-amber-300 transition-colors duration-300 font-medium">Book Online</a>
+                <a href="#bookings" class="text-amber-400 hover:text-amber-300 transition-colors duration-300 font-medium">My Bookings</a>
+                <a href="#" download="RH_Resume.pdf" class="bg-indigo-700 text-white rounded-full px-3 py-1 hover:bg-indigo-600 transition-colors duration-300 text-xs font-semibold uppercase">RESUME</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white text-3xl">
+                <!-- Icon from lucide-react, using inline SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu (Full List) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-900 px-6 pb-4 text-sm">
+            <a href="#home" class="block py-2 text-gray-300 hover:text-teal-400">HOME</a>
+            <a href="#about" class="block py-2 text-gray-300 hover:text-teal-400">About Me</a>
+            <a href="#articles" class="block py-2 text-gray-300 hover:text-blue-400">Academic & News Articles</a>
+            <a href="#designs" class="block py-2 text-gray-300 hover:text-fuchsia-400">Art Works & Designs</a>
+            <a href="#gallery" class="block py-2 text-gray-300 hover:text-orange-400">Photography My Passion</a>
+            <a href="#blogs" class="block py-2 text-gray-300 hover:text-sky-400">Travel Blogs</a>
+            <a href="#poems" class="block py-2 text-gray-300 hover:text-indigo-400">Urdu Poems</a>
+            <a href="#projects" class="block py-2 text-gray-300 hover:text-emerald-400">Projects</a>
+            <a href="https://razeqhussainachivements.blogspot.com" target="_blank" class="block py-2 text-yellow-400 hover:text-yellow-300 font-medium">razeqhussainachivements.blogspot.com</a>
+            <a href="#contact" class="block py-2 text-amber-400 hover:text-amber-300 font-medium">Book Online</a>
+            <a href="#bookings" class="block py-2 text-amber-400 hover:text-amber-300 font-medium">My Bookings</a>
+            <a href="#" download="RH_Resume.pdf" class="block mt-2 text-center py-2 bg-indigo-700 text-white rounded-lg hover:bg-indigo-600 font-semibold uppercase">DOWNLOAD RESUME</a>
+        </div>
+    </header>
+
+    <main class="pt-20"> <!-- Added padding top to account for fixed header -->
+        <!-- Hero Section (Accent: Teal) -->
+        <section id="home" class="h-screen flex items-center justify-center relative">
+            <!-- Background Image Placeholder -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://placehold.co/1920x1080/222/999?text=Hero+Landscape" 
+                     alt="Hero landscape" 
+                     class="w-full h-full object-cover opacity-30"
+                     onerror="this.src='"D:\Razeq Data\Images\Ahmed 1.png"'">
+            </div>
+            <!-- Hero Content -->
+            <div class="z-10 text-center p-6">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-4 font-playfair">RH Photography and Designs</h1>
+                <p class="text-xl md:text-2xl text-gray-300 font-playfair italic">Modern Photography &amp; Creative Design</p>
+                <p class="text-lg md:text-xl text-teal-400 mt-2 tracking-wider uppercase">Where Visual Storytelling Meets Brand Excellence</p>
+            </div>
+        </section>
+
+        <!-- 1. Photography My Passion (Accent: Orange) -->
+        <section id="gallery" class="py-24 bg-gray-900">
+            <div class="container mx-auto max-w-7xl px-6">
+                <h2 class="text-4xl font-bold text-orange-400 text-center mb-16 font-playfair">Photography My Passion</h2>
+                
+                <!-- Masonry-style Grid -->
+                <div class="columns-1 sm:columns-2 md:columns-3 gap-6">
+                    <!-- Image 1 (Portrait) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/600x900/444/ccc?text=Portrait+1" 
+                             alt="Portrait Photo" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://placehold.co/600x900/444/ccc?text=Error'">
+                    </div>
+                    <!-- Image 2 (Landscape) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/800x600/333/bbb?text=Event+Shot" 
+                             alt="Event Photography" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://placehold.co/800x600/333/bbb?text=Error'">
+                    </div>
+                    <!-- Image 3 (Square) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/700x700/555/ddd?text=Detail+Shot" 
+                             alt="Detail Shot" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://placehold.co/700x700/555/ddd?text=Error'">
+                    </div>
+                    <!-- Image 4 (Portrait) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/600x850/666/eee?text=Fashion+Portrait" 
+                             alt="Fashion Photography" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://placehold.co/600x850/666/eee?text=Error'">
+                    </div>
+                    <!-- Image 5 (Landscape) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/900x500/222/aaa?text=Urban+Scene" 
+                             alt="Urban Scene" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://placehold.co/900x500/222/aaa?text=Error'">
+                    </div>
+                    <!-- Image 6 (Square) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/750x750/777/fff?text=Product+Shot" 
+                             alt="Product Photography" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://placehold.co/750x750/777/fff?text=Error'">
+                    </div>
+                    <!-- Image 7 (Portrait) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/600x950/888/eee?text=Candid+Shot" 
+                             alt="Candid Photography" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://placehold.co/600x950/888/eee?text=Error'">
+                    </div>
+                    <!-- Image 8 (Landscape) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/800x600/444/ccc?text=Landscape+2" 
+                             alt="Second Landscape" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-orange-500"
+                             onerror="this.src='https://com/800x600/444/ccc?text=Error'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Art Works & Designs (Accent: Vibrant Fuchsia) -->
+        <section id="designs" class="py-24 bg-gray-800">
+            <div class="container mx-auto max-w-7xl px-6">
+                <h2 class="text-4xl font-bold text-fuchsia-400 text-center mb-16 font-playfair">Art Works & Designs</h2>
+                
+                <!-- Masonry-style Grid for Designs -->
+                <div class="columns-1 sm:columns-2 md:columns-3 gap-6">
+                    <!-- Design 1 (Square) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/600x600/6366f1/ffffff?text=Logo+Concept" 
+                             alt="Logo Concept" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-fuchsia-500"
+                             onerror="this.src='https://placehold.co/600x600/6366f1/ffffff?text=Error'">
+                    </div>
+                    <!-- Design 2 (Rectangle) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/800x600/a78bfa/ffffff?text=Web+Mockup" 
+                             alt="Web Mockup" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-fuchsia-500"
+                             onerror="this.src='https://placehold.co/800x600/a78bfa/ffffff?text=Error'">
+                    </div>
+                    <!-- Design 3 (Square) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/600x600/ec4899/ffffff?text=Brand+Identity" 
+                             alt="Brand Identity" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-fuchsia-500"
+                             onerror="this.src='https://placehold.co/600x600/ec4899/ffffff?text=Error'">
+                    </div>
+                    <!-- Design 4 (Rectangle) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/800x600/f87171/ffffff?text=Poster+Design" 
+                             alt="Poster Design" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-fuchsia-500"
+                             onerror="this.src='https://placehold.co/800x600/f87171/ffffff?text=Error'">
+                    </div>
+                    <!-- Design 5 (Square) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/600x600/34d399/ffffff?text=App+UI" 
+                             alt="App UI" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-fuchsia-500"
+                             onerror="this.src='https://placehold.co/600x600/34d399/ffffff?text=Error'">
+                    </div>
+                    <!-- Design 6 (Rectangle) -->
+                    <div class="mb-6 break-inside-avoid">
+                        <img src="https://placehold.co/800x600/fbbf24/ffffff?text=Social+Media+Kit" 
+                             alt="Social Media Kit" 
+                             class="w-full h-auto rounded-lg shadow-lg hover:opacity-80 transition-opacity duration-300 cursor-pointer gallery-item border-2 border-transparent hover:border-fuchsia-500"
+                             onerror="this.src='https://placehold.co/800x600/fbbf24/ffffff?text=Error'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About Me (Accent: Teal) -->
+        <section id="about" class="py-24 bg-gray-900">
+            <div class="container mx-auto max-w-7xl px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <!-- About Image -->
+                    <div class="w-full md:w-1/3">
+                        <img src="https://placehold.co/600x600/555/eee?text=RH" 
+                             alt="Portrait of RH" 
+                             class="w-full h-auto rounded-lg shadow-2xl object-cover border-4 border-teal-600"
+                             style="aspect-ratio: 1/1;"
+                             onerror="this.src='https://placehold.co/600x600/555/eee?text=Error'">
+                    </div>
+                    <!-- About Text: Updated with appealing introduction -->
+                    <div class="w-full md:w-2/3">
+                        <h2 class="text-4xl font-bold text-teal-400 mb-6 font-playfair">About Me</h2>
+                        <p class="text-lg text-gray-300 mb-4">
+                            Welcome to the vision of RH Photography and Designs. I am RH, a creator who believes that every moment and every brand deserves to be captured with intentional, artful design. My journey began with a passion for transforming fleeting moments into timeless images, which naturally evolved into creating powerful visual identities for businesses.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4">
+                            I blend the discipline of professional photography—focusing on light, emotion, and composition—with the strategic clarity of creative design. Whether I’m shooting candid family portraits or crafting a bold new logo, the goal remains the same: to deliver visual assets that tell your unique story and elevate your presence, both online and off.
+                        </p>
+                        <p class="text-lg text-gray-300">
+                            You can follow my latest work and behind-the-scenes life on <a href="#" class="text-teal-400 hover:text-teal-300 font-medium underline">Instagram</a>, and dive deeper into my thoughts on creativity and inspiration over at my <a href="https://www.blogger.com/profile/06329509956075767330" target="_blank" class="text-teal-400 hover:text-teal-300 font-medium underline">[Blogger Link]</a>. Let's connect and create something remarkable together.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Academic & News Articles (Accent: Cobalt Blue) -->
+        <section id="articles" class="py-24 bg-gray-800">
+            <div class="container mx-auto max-w-7xl px-6">
+                <h2 class="text-4xl font-bold text-blue-500 text-center mb-16 font-playfair">Academic & News Articles</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-700 p-6 rounded-lg shadow-xl hover:shadow-blue-500/30 transition duration-300 border-t-4 border-blue-600">
+                        <h3 class="text-2xl font-bold text-white mb-3">Research on Digital Media</h3>
+                        <p class="text-gray-300 mb-4">A summary of my latest academic paper on the impact of social media on visual artists' careers.</p>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 font-medium underline">Read Article &rarr;</a>
+                    </div>
+                    <div class="bg-gray-700 p-6 rounded-lg shadow-xl hover:shadow-blue-500/30 transition duration-300 border-t-4 border-blue-600">
+                        <h3 class="text-2xl font-bold text-white mb-3">The Future of Mobile Photography</h3>
+                        <p class="text-gray-300 mb-4">A published news piece discussing how smartphone technology is reshaping the industry.</p>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 font-medium underline">View Publication &rarr;</a>
+                    </div>
+                    <div class="bg-gray-700 p-6 rounded-lg shadow-xl hover:shadow-blue-500/30 transition duration-300 border-t-4 border-blue-600">
+                        <h3 class="text-2xl font-bold text-white mb-3">Article Title Placeholder</h3>
+                        <p class="text-gray-300 mb-4">Description of another article or academic work goes here. Use this to link to PDF files or external journals.</p>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 font-medium underline">Find Out More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Travel Blogs (Accent: Sky Blue) -->
+        <section id="blogs" class="py-24 bg-gray-900">
+            <div class="container mx-auto max-w-7xl px-6">
+                <h2 class="text-4xl font-bold text-sky-400 text-center mb-16 font-playfair">Travel Blogs</h2>
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl flex items-center gap-4 border-l-4 border-sky-600">
+                        <img src="https://placehold.co/100x100/38bdf8/ffffff?text=T1" class="rounded-full w-20 h-20 object-cover flex-shrink-0" alt="Travel Icon">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Discovering the South Pacific</h3>
+                            <p class="text-gray-400 mb-3">A photo-journal of my recent trip to remote islands.</p>
+                            <a href="#" class="text-sky-400 hover:text-sky-300 font-medium underline">Read Blog Post &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl flex items-center gap-4 border-l-4 border-sky-600">
+                        <img src="https://placehold.co/100x100/38bdf8/ffffff?text=T2" class="rounded-full w-20 h-20 object-cover flex-shrink-0" alt="Travel Icon">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Hidden Gems of Morocco</h3>
+                            <p class="text-gray-400 mb-3">Exploring the architecture and markets of Marrakech.</p>
+                            <a href="#" class="text-sky-400 hover:text-sky-300 font-medium underline">Read Blog Post &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Urdu Poems (Accent: Indigo) -->
+        <section id="poems" class="py-24 bg-gray-800">
+            <div class="container mx-auto max-w-3xl px-6 text-center">
+                <h2 class="text-4xl font-bold text-indigo-400 mb-16 font-playfair">Urdu Poems</h2>
+                <div class="space-y-12">
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-xl border border-indigo-600/50">
+                        <h3 class="text-3xl font-playfair text-indigo-400 mb-4">Title of Poem 1 (اردو عنوان)</h3>
+                        <p class="text-xl text-gray-300 italic whitespace-pre-wrap">
+                            یہ شاعری کا ایک نمونہ ہے، 
+                            جو آپ کی ذاتی تخلیقات کو اجاگر کرتا ہے۔
+                            یہاں آپ اپنا کلام شامل کر سکتے ہیں۔
+                        </p>
+                        <a href="#" class="text-sm text-gray-500 mt-4 block">Read full collection &rarr;</a>
+                    </div>
+                    <div class="bg-gray-900 p-8 rounded-lg shadow-xl border border-indigo-600/50">
+                        <h3 class="text-3xl font-playfair text-indigo-400 mb-4">Title of Poem 2 (نظم کا عنوان)</h3>
+                        <p class="text-xl text-gray-300 italic whitespace-pre-wrap">
+                            Poem content placeholder to demonstrate
+                            the layout for your literary works.
+                            This section is dedicated to your Urdu poetry.
+                        </p>
+                        <a href="#" class="text-sm text-gray-500 mt-4 block">Read full collection &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Projects (Accent: Emerald Green) -->
+        <section id="projects" class="py-24 bg-gray-900">
+            <div class="container mx-auto max-w-7xl px-6">
+                <h2 class="text-4xl font-bold text-emerald-400 text-center mb-16 font-playfair">Projects</h2>
+                <p class="text-lg text-gray-400 text-center mb-12">Below are projects fetched dynamically from the database.</p>
+                <div id="projects-list" class="grid md:grid-cols-3 gap-8">
+                    <p id="projects-loading" class="col-span-3 text-center text-emerald-400">Loading projects...</p>
+                    <!-- Projects will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. My Bookings (Accent: Warm Amber) -->
+        <section id="bookings" class="py-24 bg-gray-800">
+            <div class="container mx-auto max-w-3xl px-6 text-center">
+                <h2 class="text-4xl font-bold text-amber-400 mb-6 font-playfair">My Bookings & Client Portal</h2>
+                <p class="text-xl text-gray-300 mb-4">
+                    Authenticated User ID: <span id="user-id-display" class="text-yellow-400 font-mono text-sm break-all">[Awaiting Authentication]</span>
+                </p>
+                <div class="bg-gray-900 p-8 rounded-lg shadow-xl border border-amber-600/50">
+                    <h3 class="text-2xl text-amber-400 mb-4">Your Upcoming Sessions</h3>
+                    <p id="bookings-loading" class="text-gray-400 mb-4">Loading your bookings...</p>
+                    <ul id="bookings-list" class="text-left space-y-3">
+                        <!-- Bookings will be inserted here by JavaScript -->
+                    </ul>
+                    <a href="#contact" class="mt-8 block text-gray-400 hover:text-white underline">Need to Book a New Session?</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 9. Contact Section (Accent: Warm Amber) -->
+        <section id="contact" class="py-24 bg-gray-900">
+            <div class="container mx-auto max-w-3xl px-6 text-center">
+                <h2 class="text-4xl font-bold text-amber-400 mb-6 font-playfair">Book Online / Get In Touch</h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Ready to start your visual journey? Click below to book a consultation or send an email.
+                </p>
+                <a href="mailto:your_email@example.com" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-amber-600 hover:bg-amber-700 transition-colors duration-300">
+                    Book a Consultation Today
+                </a>
+
+                <!-- ✨ Gemini API Feature: Photoshoot Idea Generator -->
+                <div class="mt-16 bg-gray-800 p-8 rounded-lg shadow-xl border border-amber-600/50">
+                    <h3 class="text-2xl font-bold text-white mb-4 font-playfair">✨ Photoshoot Idea Generator</h3>
+                    <p class="text-gray-300 mb-6">Enter a theme (e.g., "urban", "autumn", "family") to get creative ideas.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="theme-input" placeholder="e.g., 'vintage wedding'" class="flex-grow p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:ring-amber-500 focus:border-amber-500 border-gray-600">
+                        <button id="generate-btn" class="px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors duration-300 font-medium">
+                            Generate Ideas
+                        </button>
+                    </div>
+                    <!-- Result Area -->
+                    <div id="ideas-result" class="mt-6 text-left p-6 bg-gray-700 rounded-lg min-h-[100px] border border-gray-600 hidden whitespace-pre-wrap"></div>
+                    <div id="loading-indicator" class="mt-6 text-gray-400 hidden">Generating ideas...</div>
+                    <div id="error-message" class="mt-6 text-red-400 hidden"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal for Image Display -->
+    <div id="lightbox" class="lightbox">
+        <img id="lightbox-img" class="lightbox-content" src="" alt="Enlarged Image">
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 border-t border-gray-700">
+        <div class="container mx-auto max-w-7xl px-6 text-center text-gray-400">
+            <p>&copy; <span id="current-year"></span> RH Photography and Designs. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Imports and Setup -->
+    <script type="module">
+        // FIX: setLogLevel is imported correctly from firebase-app.js
+        import { initializeApp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, collection, query, addDoc, serverTimestamp, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // IMPORTANT: The environment variables are provided globally
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db;
+        let auth;
+        let userId = null;
+        let isAuthReady = false;
+        
+        // Log setup for debugging: setLogLevel is now correctly imported from firebase-app.js
+        if (typeof setLogLevel === 'function') {
+            setLogLevel('debug');
+        }
+
+        /**
+         * Initializes Firebase and authenticates the user.
+         */
+        async function setupFirebase() {
+            if (!firebaseConfig) {
+                console.error("Firebase config is missing. Cannot initialize Firestore.");
+                document.getElementById('bookings-loading').textContent = "Error: Database configuration missing.";
+                document.getElementById('projects-loading').textContent = "Error: Database configuration missing.";
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // 1. Authenticate user
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    // Fallback to anonymous sign-in if no token is provided
+                    await signInAnonymously(auth);
+                }
+                
+                // 2. Set up Auth State Listener
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        isAuthReady = true;
+                        document.getElementById('user-id-display').textContent = userId;
+                        console.log("Firebase Auth Ready. User ID:", userId);
+                        
+                        // Start data fetching after authentication
+                        fetchUserBookings();
+                        fetchPublicProjects();
+                        
+                        // Check if demo data exists, and create it if not
+                        createDemoBookings(userId);
+                        createDemoProjects();
+                    } else {
+                        isAuthReady = true;
+                        document.getElementById('user-id-display').textContent = "[Signed Out/Anonymous]";
+                        console.log("User signed out or failed to sign in.");
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error setting up Firebase:", error);
+                document.getElementById('bookings-loading').textContent = `Authentication Error: ${error.message}`;
+            }
+        }
+        
+        /**
+         * Creates mock data for a user's private bookings collection.
+         */
+        async function createDemoBookings(currentUserId) {
+            const path = `artifacts/${appId}/users/${currentUserId}/bookings`;
+            const bookingsRef = collection(db, path);
+            
+            // For demo purposes, we will just add a new one every time the app loads
+            // so the user sees something new, unless they delete it.
+            try {
+                await addDoc(bookingsRef, {
+                    sessionType: `Photoshoot (${new Date().toLocaleDateString()})`,
+                    date: new Date(Date.now() + Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // Random date in future
+                    status: 'Confirmed',
+                    timestamp: serverTimestamp()
+                });
+                console.log("Demo booking created successfully.");
+            } catch (error) {
+                console.error("Error creating demo booking:", error);
+            }
+        }
+        
+        /**
+         * Creates mock data for the public projects collection.
+         */
+        async function createDemoProjects() {
+            const path = `artifacts/${appId}/public/data/projects`;
+            const projectsRef = collection(db, path);
+            
+            const demoProjects = [
+                { title: "Client Branding Suite Q4 2024", description: "Delivered a full suite of brand assets including logo, stationery, and 20 product shots.", type: "Branding", link: "#", timestamp: serverTimestamp() },
+                { title: "Bali Travel Photo Essay", description: "A selection of 50 landscape and portrait photos from a 10-day trip in Southeast Asia.", type: "Photography", link: "#", timestamp: serverTimestamp() },
+                { title: "Academic Journal Cover Design", description: "Designed the cover and internal layout template for a high-impact academic journal.", type: "Design", link: "#", timestamp: serverTimestamp() },
+            ];
+            
+            try {
+                // Check if collection is empty before seeding (simplified, not transaction-safe)
+                const q = query(projectsRef);
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) {
+                    for (const project of demoProjects) {
+                        await addDoc(projectsRef, project);
+                    }
+                    console.log("Demo projects created successfully.");
+                } else {
+                    console.log("Demo projects already exist, skipping seed.");
+                }
+            } catch (error) {
+                console.error("Error managing demo projects:", error);
+            }
+        }
+
+        /**
+         * Fetches and displays the authenticated user's private bookings.
+         */
+        function fetchUserBookings() {
+            if (!isAuthReady || !userId) return;
+
+            const path = `artifacts/${appId}/users/${userId}/bookings`;
+            const bookingsRef = collection(db, path);
+            const bookingsList = document.getElementById('bookings-list');
+            const loadingIndicator = document.getElementById('bookings-loading');
+            
+            // Use onSnapshot for real-time updates
+            onSnapshot(bookingsRef, (snapshot) => {
+                loadingIndicator.classList.add('hidden');
+                bookingsList.innerHTML = ''; // Clear existing list
+
+                if (snapshot.empty) {
+                    bookingsList.innerHTML = '<li class="text-gray-500 text-center">No upcoming bookings found.</li>';
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const booking = doc.data();
+                    const li = document.createElement('li');
+                    li.className = 'bg-gray-800 p-3 rounded-lg flex justify-between items-center border-l-4 border-amber-500'; // Using Amber for bookings
+                    li.innerHTML = `
+                        <div>
+                            <span class="font-bold text-white">${booking.sessionType}</span>
+                            <span class="block text-sm text-gray-400">Date: ${booking.date}</span>
+                        </div>
+                        <span class="text-xs font-semibold px-2 py-1 rounded-full ${booking.status === 'Confirmed' ? 'bg-green-500 text-green-900' : 'bg-yellow-500 text-yellow-900'}">
+                            ${booking.status}
+                        </span>
+                    `;
+                    bookingsList.appendChild(li);
+                });
+            }, (error) => {
+                console.error("Error fetching bookings:", error);
+                loadingIndicator.textContent = `Error loading bookings: ${error.message}`;
+                loadingIndicator.classList.remove('hidden');
+            });
+        }
+        
+        /**
+         * Fetches and displays public projects.
+         */
+        function fetchPublicProjects() {
+            if (!isAuthReady) return;
+
+            const path = `artifacts/${appId}/public/data/projects`;
+            const projectsRef = collection(db, path);
+            const projectsList = document.getElementById('projects-list');
+            const loadingIndicator = document.getElementById('projects-loading');
+
+            onSnapshot(projectsRef, (snapshot) => {
+                loadingIndicator.classList.add('hidden');
+                projectsList.innerHTML = ''; // Clear existing list
+
+                if (snapshot.empty) {
+                    projectsList.innerHTML = '<p class="col-span-3 text-center text-gray-500">No public projects available yet.</p>';
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const project = doc.data();
+                    // Determine border color based on project type for visual variation
+                    let borderColorClass = 'border-gray-700';
+                    switch (project.type) {
+                        case 'Branding':
+                            borderColorClass = 'border-teal-600';
+                            break;
+                        case 'Photography':
+                            borderColorClass = 'border-orange-600';
+                            break;
+                        case 'Design':
+                            borderColorClass = 'border-fuchsia-600';
+                            break;
+                        default:
+                            borderColorClass = 'border-emerald-600';
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = `bg-gray-800 rounded-lg shadow-xl overflow-hidden border-t-4 ${borderColorClass}`;
+                    card.innerHTML = `
+                        <img src="https://placehold.co/800x450/1e293b/94a3b8?text=${project.type}" alt="${project.title}" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">${project.title}</h3>
+                            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-emerald-700 text-white">${project.type}</span>
+                            <p class="text-gray-400 text-sm mt-2">${project.description}</p>
+                            <a href="${project.link}" class="mt-4 inline-block text-emerald-400 hover:text-emerald-300 font-medium underline">View Case Study &rarr;</a>
+                        </div>
+                    `;
+                    projectsList.appendChild(card);
+                });
+            }, (error) => {
+                console.error("Error fetching projects:", error);
+                loadingIndicator.textContent = `Error loading projects: ${error.message}`;
+                loadingIndicator.classList.remove('hidden');
+            });
+        }
+
+
+        // --- Rest of your original JavaScript (Lightbox, Mobile Menu, Gemini API) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Firebase setup
+            setupFirebase();
+            
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile menu functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    // Only hide if it's an internal link
+                    if (link.getAttribute('href').startsWith('#')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Lightbox functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            // Re-select gallery items after DOM is fully ready
+            const setupLightbox = () => {
+                const galleryItems = document.querySelectorAll('.gallery-item');
+                galleryItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        lightbox.style.display = 'flex';
+                        lightboxImg.src = item.src;
+                    });
+                });
+            };
+            setupLightbox(); // Call once on load
+
+            lightbox.addEventListener('click', () => {
+                lightbox.style.display = 'none';
+                lightboxImg.src = '';
+            });
+
+            // --- Gemini API Logic for Photoshoot Idea Generator ---
+            const generateBtn = document.getElementById('generate-btn');
+            const themeInput = document.getElementById('theme-input');
+            const ideasResult = document.getElementById('ideas-result');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const errorMessage = document.getElementById('error-message');
+
+            const apiKey = ""; // Canvas environment provides this if needed
+
+            // Function for exponential backoff
+            const fetchWithRetry = async (url, options, retries = 3) => {
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (response.status === 429) { // Too Many Requests
+                            const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            continue;
+                        }
+                        if (!response.ok) {
+                            throw new Error(`API returned status ${response.status}`);
+                        }
+                        return response;
+                    } catch (error) {
+                        if (i === retries - 1) throw error;
+                    }
+                }
+            };
+
+            generateBtn.addEventListener('click', async () => {
+                const userTheme = themeInput.value.trim();
+                if (!userTheme) {
+                    errorMessage.textContent = 'Please enter a theme before generating ideas.';
+                    errorMessage.classList.remove('hidden');
+                    ideasResult.classList.add('hidden');
+                    return;
+                }
+
+                ideasResult.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                loadingIndicator.classList.remove('hidden');
+                ideasResult.textContent = ''; // Clear previous result
+
+                const systemPrompt = "You are a creative photography director. Generate three concise, detailed, and visually evocative photoshoot concepts based on the user's theme. For each idea, include the concept title, ideal setting, and key props/styling notes. Format the response clearly using bullet points or numbered lists.";
+                const userQuery = `Generate photoshoot ideas for the theme: ${userTheme}`;
+                
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                try {
+                    const response = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (text) {
+                        ideasResult.textContent = text;
+                        ideasResult.classList.remove('hidden');
+                    } else {
+                        errorMessage.textContent = 'Could not generate ideas. Please try again.';
+                        console.error('Gemini API response missing text:', result);
+                    }
+
+                } catch (error) {
+                    console.error('Error fetching Gemini API:', error);
+                    errorMessage.textContent = 'An unexpected error occurred while contacting the AI service.';
+                    errorMessage.classList.remove('hidden');
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
